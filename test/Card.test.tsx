@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
 import Card from '../src/components/Card'
 
 const product = {
@@ -13,7 +13,6 @@ const product = {
 
 afterEach(() => {
   cleanup()
-  vi.restoreAllMocks()
 })
 
 describe('Card', () => {
@@ -26,14 +25,11 @@ describe('Card', () => {
   })
 
   it.each(['procesador-intel-core', '/procesador-intel-core'])('opens a product with path %s', (productLink) => {
-    const openWindow = vi.spyOn(window, 'open').mockImplementation(() => null)
     render(<Card data={{ ...product, product_link: productLink }} />)
 
-    fireEvent.click(screen.getByRole('img', { name: 'Procesador Intel® Core' }))
-
-    expect(openWindow).toHaveBeenCalledWith(
-      'https://www.pccomponentes.com/procesador-intel-core',
-      '_blank',
-    )
+    const link = screen.getByRole('link')
+    expect(link).toHaveAttribute('href', 'https://www.pccomponentes.com/procesador-intel-core')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 })

@@ -17,14 +17,14 @@ function Card({data} : {data: Product}) {
   const productOldPrice = normalizePriceText(data.product_old_price);
 
   return (
-    <div className="card" onClick={() => window.open(`https://www.pccomponentes.com/${data.product_link.replace(/^\/+/, '')}`, '_blank')}>
+    <a className="card" href={`https://www.pccomponentes.com/${data.product_link.replace(/^\/+/, '')}`} target="_blank" rel="noopener noreferrer">
       <div className="card_img">
         <img src={data.product_img} alt={productName} />
       </div>
       <p className="card_name">{productName}</p>
       <p className="card_price">{productPrice}</p>
       {productOldPrice && <p className="card_old_price">{productOldPrice}</p>}
-    </div>
+    </a>
   );
 }
 

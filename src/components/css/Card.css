@@ -68,6 +68,11 @@
     cursor: pointer;
 }
 
+a.card {
+    color: inherit;
+    text-decoration: none;
+}
+
 @media (max-width: 768px) {
     .card {
         min-height: 280px;
