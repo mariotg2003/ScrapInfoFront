@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import ContentCard from '../src/components/ContentCard'
 
@@ -55,12 +55,10 @@ describe('ContentCard', () => {
         product_link: '/memoria-ram',
       }] }),
     }))
-    const openWindow = vi.spyOn(window, 'open').mockImplementation(() => null)
-
     render(<ContentCard type="ram" name="Memorias RAM" />)
-    fireEvent.click(await screen.findByText('Memoria RAM'))
-
-    expect(openWindow).toHaveBeenCalledWith('https://www.pccomponentes.com/memoria-ram', '_blank')
+    const link = await screen.findByRole('link', { name: /Memoria RAM/ })
+    expect(link).toHaveAttribute('href', 'https://www.pccomponentes.com/memoria-ram')
+    expect(link).toHaveAttribute('target', '_blank')
   })
 
   it('shows loading cards for a new type and ignores the previous response', async () => {
