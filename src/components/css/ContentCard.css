@@ -16,6 +16,66 @@
     margin-left: 40px;
 }
 
+.loading-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.card-skeleton:hover {
+  transform: none;
+  box-shadow: none;
+  cursor: default;
+}
+
+.skeleton-shape {
+  background: linear-gradient(90deg, #e8e8e8 25%, #f5f5f5 50%, #e8e8e8 75%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-image {
+  width: 75%;
+  height: 180px;
+  margin: 20px auto 0;
+}
+
+.skeleton-text {
+  width: 100%;
+}
+
+.skeleton-line {
+  height: 16px;
+  margin: 10px auto;
+  width: 90%;
+}
+
+.skeleton-line-short {
+  width: 65%;
+}
+
+.skeleton-price {
+  width: 40%;
+  height: 24px;
+  margin: 5px auto;
+}
+
+@keyframes skeleton-loading {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shape {
+    animation: none;
+  }
+}
 
 .content-card-container::-webkit-scrollbar {
     display: none;
@@ -31,5 +91,10 @@
   .content-card-title {
     margin: 12px;
     margin-left: 12px;
+  }
+
+  .skeleton-image {
+    height: 130px;
+    margin-top: 8px;
   }
 }
