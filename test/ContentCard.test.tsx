@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import ContentCard from '../src/components/ContentCard'
 
@@ -43,6 +43,24 @@ describe('ContentCard', () => {
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument())
     expect(container.querySelectorAll('.card-skeleton')).toHaveLength(0)
     expect(logError).toHaveBeenCalled()
+  })
+
+  it('opens the selected product after loading the API response', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      json: async () => ({ data: [{
+        id: '1',
+        product_name: 'Memoria RAM',
+        product_price: 50,
+        product_img: '/ram.jpg',
+        product_link: '/memoria-ram',
+      }] }),
+    }))
+    const openWindow = vi.spyOn(window, 'open').mockImplementation(() => null)
+
+    render(<ContentCard type="ram" name="Memorias RAM" />)
+    fireEvent.click(await screen.findByText('Memoria RAM'))
+
+    expect(openWindow).toHaveBeenCalledWith('https://www.pccomponentes.com/memoria-ram', '_blank')
   })
 
   it('shows loading cards for a new type and ignores the previous response', async () => {
