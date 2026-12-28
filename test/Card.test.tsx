@@ -25,9 +25,9 @@ describe('Card', () => {
     expect(screen.getByText('229,99 €')).toBeInTheDocument()
   })
 
-  it('opens the product URL when clicked', () => {
+  it.each(['procesador-intel-core', '/procesador-intel-core'])('opens a product with path %s', (productLink) => {
     const openWindow = vi.spyOn(window, 'open').mockImplementation(() => null)
-    render(<Card data={product} />)
+    render(<Card data={{ ...product, product_link: productLink }} />)
 
     fireEvent.click(screen.getByRole('img', { name: 'Procesador Intel® Core' }))
 
