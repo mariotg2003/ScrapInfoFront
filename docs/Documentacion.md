@@ -26,8 +26,8 @@ El proyecto centraliza la consulta visual de distintos componentes de PC para fa
 ## Flujo De Datos
 1. `App.tsx` lee las secciones desde `PcComponentes.json`.
 2. Por cada clave de seccion, se renderiza un `ContentCard`.
-3. `ContentCard` hace una peticion a `https://scrapinfo.onrender.com/select/{type}`.
-4. La respuesta se transforma en una lista de productos.
+3. `products.ts` hace una unica peticion a `https://scrapinfo.onrender.com/select`, compartida por todas las categorias y con reintentos si falla.
+4. Cada `ContentCard` filtra los productos por `product_type`.
 5. Cada producto se pinta con el componente `Card`.
 6. Al hacer clic en una tarjeta, se abre la ficha del producto en PcComponentes en una nueva pestaña.
 
@@ -40,7 +40,7 @@ El proyecto centraliza la consulta visual de distintos componentes de PC para fa
 ## Fuente De Datos
 La aplicacion depende de un backend remoto que expone el endpoint:
 
-`https://scrapinfo.onrender.com/select/{categoria}`
+`https://scrapinfo.onrender.com/select`
 
 Las categorias disponibles actualmente son:
 - `disco_duro`
