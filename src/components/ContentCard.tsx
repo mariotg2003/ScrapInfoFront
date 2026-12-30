@@ -1,14 +1,7 @@
 import Card from './Card'
 import { useEffect, useState } from 'react';
 import './css/ContentCard.css'
-
-interface Product {
-    id: string;
-    product_name: string;
-    product_price: string | number;
-  product_img: string;
-  product_link: string;
-}
+import { getProducts, type Product } from './products';
 
 function ContentCard({type, name} : {type: string, name: string}) {
     return <ContentCardSection key={type} type={type} name={name} />;
@@ -21,20 +14,9 @@ function ContentCardSection({type, name} : {type: string, name: string}) {
 
     useEffect(() => {
         let active = true;
-        fetch(`https://scrapinfo.onrender.com/select/${type}`)
-            .then(response => response.json())
-            .then(data => {
-                if (!active) return;
-                // Handle both array response and object with nested array
-                if (Array.isArray(data)) {
-                    setData(data);
-                } else if (data && typeof data === 'object') {
-                    // If response is an object, try to find an array property
-                    const arrayData = Object.values(data).find(value => Array.isArray(value)) as Product[];
-                    setData(arrayData || []);
-                } else {
-                    setData([]);
-                }
+        getProducts()
+            .then(products => {
+                if (active) setData(products.filter(product => product.product_type === type));
             })
             .catch(error => {
                 if (!active) return;
